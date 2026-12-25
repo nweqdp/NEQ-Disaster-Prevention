@@ -1,0 +1,12 @@
+/node_modules/
+/web-dist/
+/desktop/frontend_bundle.zip
+/desktop/frontend_bundle.zip.*.tmp
+/desktop/build/bin/
+/desktop/*.syso
+/work/
+*.exe
+*.log
+*.tsbuildinfo
+.env*
+*.pem

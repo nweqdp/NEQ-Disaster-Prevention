@@ -1,0 +1,4 @@
+{
+ "compilerOptions":{"target":"ES2020","lib":["dom","esnext"],"strict":true,"skipLibCheck":true,"module":"esnext","moduleResolution":"bundler","jsx":"react-jsx","esModuleInterop":true,"noEmit":true,"types":["node"]},
+ "include":["app/go-entry.tsx","app/map-only.tsx","app/warning-panel.tsx","vite.go.config.ts"]
+}

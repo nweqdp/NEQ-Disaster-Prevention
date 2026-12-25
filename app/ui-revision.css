@@ -1,0 +1,364 @@
+/* Full-screen glass HUD based on the supplied seven reference screens. */
+.map-only{
+  --rail-width:48px;
+  --hud-glass:rgba(20,27,35,.42);
+  --hud-glass-strong:rgba(20,27,35,.62);
+  --hud-line:rgba(218,231,241,.27);
+  --hud-text:#e5ebf0;
+  --hud-muted:#aebbc6;
+  --hud-accent:#73c9c1;
+}
+.map-only .minimal-controls{display:none!important}
+.map-only .maplibregl-ctrl-attrib{display:none!important}
+.map-only :is(.warning-panel,.quake-list,.quake-details,.eew-detail-overlay,.kmoni-reference-summary,.kmoni-reference-feed,.kmoni-reference-local,.kmoni-reference-observed,.map-menu-trigger,.minimal-controls button,.kmoni-status,.warning-level-legend){
+  color:var(--hud-text)!important;
+  background:rgba(20,27,35,.43)!important;
+  border-color:var(--hud-line)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.11)!important;
+  backdrop-filter:blur(24px) saturate(130%);
+  -webkit-backdrop-filter:blur(24px) saturate(130%);
+}
+.map-only .view-rail{
+  position:absolute;inset:0 auto 0 0;z-index:30;width:var(--rail-width);box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 4px 62px;
+  border-right:1px solid rgba(219,232,242,.2);background:rgba(22,31,40,.6);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
+}
+.map-only .view-rail button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:39px;min-height:43px;padding:4px 2px;border:1px solid transparent;border-radius:5px;
+  background:rgba(255,255,255,.025);color:#d4dde5;cursor:pointer
+}
+.map-only .view-rail button span{font:500 8px/1.1 "Yu Gothic UI",Meiryo,sans-serif;white-space:nowrap}
+.map-only .view-rail button:hover{background:rgba(255,255,255,.1);border-color:rgba(218,231,241,.28)}
+.map-only .view-rail button[aria-pressed="true"]{color:var(--hud-accent);border-color:rgba(115,201,193,.72);background:rgba(115,201,193,.13);box-shadow:inset 0 0 0 1px rgba(115,201,193,.15)}
+.map-only .view-rail button:focus-visible{outline:2px solid var(--hud-accent);outline-offset:2px}
+.map-only .map-label{left:calc(var(--rail-width) + 12px);top:8px;font-size:9px;letter-spacing:1.2px}
+.map-only .map-label span{margin-top:3px;font-size:8px;letter-spacing:.8px}
+.map-only .map-menu{left:4px;top:auto;bottom:7px;z-index:35}
+.map-only .map-menu-trigger{width:39px;height:42px;min-height:42px;box-sizing:border-box;justify-content:center;padding:0;font-size:0;border-radius:5px}
+.map-only .map-menu-trigger>span{font-size:0}
+.map-only .map-menu-trigger>span::after{content:"⚙";font-size:19px}
+.map-only .map-menu-popup{background:rgba(20,27,35,.74)!important;border-color:var(--hud-line)!important;backdrop-filter:blur(26px)}
+.map-only .minimal-controls{right:14px;bottom:12px;z-index:25}
+.map-only .minimal-controls button{width:38px;height:38px;border-radius:5px;font-size:21px}
+.map-only .kmoni-status{left:calc(var(--rail-width) + 10px);right:auto;bottom:12px;z-index:8;max-width:calc(100vw - 360px);padding:5px 9px;font-size:10px}
+.map-only .kmoni-clock{position:absolute;right:calc(var(--hud-side-width, 0px) + 24px);bottom:12px;z-index:8;display:grid;justify-items:end;gap:2px;padding:4px 8px;border:1px solid rgba(218,231,241,.22);border-radius:3px;background:rgba(20,27,35,.28);color:var(--hud-text);font-variant-numeric:tabular-nums;pointer-events:none}
+.map-only .kmoni-clock small{font:600 8px/1.2 Consolas,monospace;letter-spacing:.08em;color:var(--hud-muted)}
+.map-only .kmoni-clock time{font:600 16px/1.2 Consolas,monospace;white-space:nowrap}
+.app-view-weather .kmoni-clock,.app-view-tsunami .kmoni-clock{right:14px}
+.app-view-weather.update-focused .kmoni-clock,.app-view-earthquake .kmoni-clock{left:calc(var(--rail-width) + 12px);right:auto}
+
+/* Home: two compact, independent information panes; the map stays dominant. */
+.map-only.monitor-dashboard{--hud-side-width:clamp(230px,18vw,300px)}
+.monitor-dashboard .kmoni-reference-summary{left:calc(var(--rail-width) + 10px);top:51px;width:250px;padding:8px;border-radius:8px}
+.monitor-dashboard .kmoni-reference-warning{padding:7px 9px;border:1px solid rgba(115,201,193,.52);border-left:3px solid var(--hud-accent);background:rgba(36,55,58,.35);color:var(--hud-text);font-size:12px}
+.monitor-dashboard .kmoni-reference-warning.has-warning{border-color:rgba(220,180,112,.6);background:rgba(94,72,42,.32)}
+.monitor-dashboard .kmoni-reference-warning.is-shaking{padding:7px 9px;border:1px solid rgba(115,201,193,.65);border-left:3px solid var(--hud-accent);border-top:1px solid rgba(115,201,193,.65);border-radius:5px;background:rgba(36,73,66,.39)}
+.monitor-dashboard .kmoni-reference-warning.is-shaking.is-light{border-color:rgba(120,202,156,.65);background:rgba(43,87,59,.35)}
+.monitor-dashboard .kmoni-reference-metrics{gap:6px;margin:7px 0}
+.monitor-dashboard .kmoni-reference-metrics>div{padding:6px 8px;border-color:var(--hud-line);border-radius:5px;background:rgba(255,255,255,.045)}
+.monitor-dashboard .kmoni-reference-metrics small{color:var(--hud-muted);font-size:9px}
+.monitor-dashboard .kmoni-reference-metrics strong{font-size:20px}
+.monitor-dashboard .kmoni-reference-scale{position:fixed;left:calc(var(--rail-width) + 7px);bottom:37px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:4px;width:42px;height:174px;box-sizing:border-box;padding:5px;border:1px solid var(--hud-line);border-radius:4px;background:rgba(20,27,35,.34)}
+.monitor-dashboard .kmoni-reference-scale>strong{font-size:8px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.monitor-dashboard .kmoni-reference-scale-body{height:145px;gap:4px}
+.monitor-dashboard .kmoni-reference-scale-bar{width:8px}
+.monitor-dashboard .kmoni-reference-scale-body>div:last-child{font-size:7px}
+.monitor-dashboard .kmoni-reference-feed{top:12px;right:14px;bottom:auto;width:var(--hud-side-width);height:calc(45vh - 12px);max-height:none;border-radius:8px;background:var(--hud-glass)!important;border:1px solid var(--hud-line);box-shadow:0 12px 38px rgba(0,0,0,.27),inset 0 1px rgba(255,255,255,.11)}
+.monitor-dashboard .kmoni-reference-feed>header{padding:9px 11px;background:rgba(255,255,255,.055);border-bottom:1px solid var(--hud-line)}
+.monitor-dashboard .kmoni-reference-feed>header small{color:var(--hud-accent)}
+.monitor-dashboard .kmoni-reference-feed h2{font-size:15px}
+.monitor-dashboard .kmoni-reference-status{padding:4px 6px;border-color:var(--hud-line);border-radius:4px;background:rgba(255,255,255,.05);color:#d7e4e8}
+.monitor-dashboard .kmoni-reference-status.is-detected{border-color:rgba(220,180,112,.62);background:rgba(94,72,42,.38);color:#f1dbb8}
+.monitor-dashboard .kmoni-reference-quakes button{grid-template-columns:34px minmax(0,1fr) auto;gap:7px;padding:6px 8px;border-bottom:1px solid rgba(218,231,241,.13);background:rgba(255,255,255,.025);color:var(--hud-text)}
+.monitor-dashboard .kmoni-reference-quakes button:hover{background:rgba(255,255,255,.09)}
+.monitor-dashboard .kmoni-reference-level{min-height:32px;border-radius:3px;font-size:19px}
+.monitor-dashboard .kmoni-reference-quakes button strong{font-size:10px}
+.monitor-dashboard .kmoni-reference-quakes button small{color:var(--hud-muted);font-size:8px}
+.monitor-dashboard .kmoni-reference-quakes button em{color:#dfe9ed;font-size:13px}
+.monitor-dashboard .weather-dashboard-panel{top:calc(45vh + 5px);right:14px;bottom:50px;width:var(--hud-side-width);max-height:none;padding:10px 11px;border-radius:8px;font-size:11px;line-height:1.35}
+.monitor-dashboard .weather-dashboard-panel>.prefecture-section{margin:0;padding:0;border:0}
+.monitor-dashboard .weather-dashboard-panel .section-title h2{font-size:13px}
+.monitor-dashboard .weather-dashboard-panel select{padding:6px 7px;margin-bottom:4px;background:rgba(255,255,255,.07)}
+.monitor-dashboard .weather-dashboard-panel .prefecture-row{gap:6px;padding:6px 1px;font-size:10px}
+.monitor-dashboard .weather-dashboard-panel .prefecture-row small{font-size:8px}
+.monitor-dashboard .weather-dashboard-panel .fine-print,.monitor-dashboard .weather-dashboard-panel>p.fine-print{font-size:8px}
+.monitor-dashboard .weather-dashboard-panel>.radar-control,.monitor-dashboard .weather-dashboard-panel>p.fine-print,.monitor-dashboard .weather-dashboard-panel>section:not(.prefecture-section),.monitor-dashboard .weather-dashboard-panel>footer{display:none}
+.monitor-dashboard .kmoni-reference-local{right:calc(var(--hud-side-width) + 26px);bottom:12px;width:210px;padding:7px 9px;border-radius:6px}
+.monitor-dashboard .kmoni-reference-local small{font-size:8px;color:var(--hud-muted)}
+.monitor-dashboard .kmoni-reference-local>div:first-child strong{font-size:10px}
+.monitor-dashboard .kmoni-reference-local-values{gap:8px;margin-top:4px}
+.monitor-dashboard .kmoni-reference-local-values span{font-size:8px;color:var(--hud-muted)}
+.monitor-dashboard .kmoni-reference-local-values span b{font-size:11px}
+.monitor-dashboard .kmoni-reference-local-values>strong{width:32px;height:32px;border:1px solid var(--hud-accent);border-radius:3px;background:rgba(255,255,255,.05);color:var(--hud-text);font-size:22px}
+.monitor-dashboard .kmoni-reference-observed{right:calc(var(--hud-side-width) + 24px);top:auto;bottom:88px;width:190px;max-height:28vh;padding:8px;border-radius:6px;background:rgba(20,27,35,.39);border-color:var(--hud-line);color:var(--hud-text)}
+.monitor-dashboard .kmoni-reference-observed>strong{color:var(--hud-accent);font-size:9px}
+.monitor-dashboard .kmoni-reference-observed>div{grid-template-columns:19px minmax(0,1fr);gap:6px}
+.monitor-dashboard .kmoni-reference-observed>div span{border-color:var(--hud-accent);color:var(--hud-text);font-size:10px}
+.monitor-dashboard .kmoni-reference-observed>div b{font-size:9px}
+.monitor-dashboard.shaking-live .kmoni-reference-feed,.monitor-dashboard.shaking-live .weather-dashboard-panel{display:none}
+.monitor-dashboard.shaking-live .kmoni-reference-observed{right:14px;bottom:58px;top:auto;width:210px}
+.monitor-dashboard.shaking-live .kmoni-reference-local{right:14px;bottom:12px;width:210px}
+
+/* Dedicated information views. */
+.app-view-earthquake .quake-list,.app-view-earthquake .quake-details{left:auto;right:14px;top:14px;bottom:58px;width:min(360px,31vw);max-height:none;padding:15px;border-radius:8px;background:var(--hud-glass)!important}
+.app-view-earthquake .quake-details{width:min(590px,42vw);overflow:auto}
+.app-view-earthquake .quake-subtabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 13px}
+.app-view-earthquake .quake-subtabs button{min-height:34px;padding:7px;border-radius:4px;font-size:10px}
+.app-view-earthquake .quake-subtabs button[aria-selected="true"]{border-color:var(--hud-accent);background:rgba(115,201,193,.12);color:var(--hud-accent);box-shadow:inset 0 -2px var(--hud-accent)}
+.app-view-tsunami .quake-list{left:calc(var(--rail-width) + 12px);right:auto;top:14px;bottom:14px;width:min(330px,30vw);max-height:none;padding:15px;border-radius:8px;background:var(--hud-glass)!important}
+.app-view-tsunami .quake-list .tsunami-panel{background:transparent}
+.app-view-weather .warning-panel{left:calc(var(--rail-width) + 12px);right:auto;top:14px;bottom:14px;width:min(320px,30vw);padding:14px;border-radius:8px;background:var(--hud-glass)!important}
+.app-view-weather.update-focused .warning-panel{left:auto;right:14px;width:min(390px,34vw)}
+.app-view-weather .quake-list{display:none}
+.app-view-home .quake-list.eew-overview{left:calc(var(--rail-width) + 10px);right:auto;top:55px;width:min(260px,25vw);max-height:calc(100vh - 110px);padding:12px;border-radius:8px;background:var(--hud-glass)!important}
+.app-view-home .eew-detail-overlay{right:14px;top:14px;bottom:50px;width:min(550px,38vw);max-height:none;padding:17px;border-radius:8px;background:var(--hud-glass)!important}
+.app-view-home .quake-details{right:14px;top:14px;bottom:50px;width:min(550px,38vw);max-height:none;padding:17px;border-radius:8px;background:var(--hud-glass)!important}
+.app-view-home .kmoni-status{right:14px;bottom:12px}
+
+@media(max-width:850px){
+ .map-only.monitor-dashboard{--hud-side-width:min(230px,36vw)}
+ .monitor-dashboard .kmoni-reference-summary{width:min(220px,44vw)}
+ .monitor-dashboard .weather-dashboard-panel{bottom:50px}
+ .monitor-dashboard .kmoni-reference-feed{height:42vh}
+ .monitor-dashboard .weather-dashboard-panel{top:calc(42vh + 5px)}
+ .monitor-dashboard .kmoni-reference-local{right:calc(var(--hud-side-width) + 20px);width:170px}
+ .monitor-dashboard .kmoni-reference-observed{right:calc(var(--hud-side-width) + 18px);width:165px}
+ .app-view-earthquake .quake-list,.app-view-earthquake .quake-details{right:8px;width:min(360px,calc(100vw - 76px))}
+ .app-view-tsunami .quake-list,.app-view-weather .warning-panel{left:calc(var(--rail-width) + 8px);width:min(320px,calc(100vw - 76px))}
+ .app-view-weather.update-focused .warning-panel{left:auto;right:8px;width:min(390px,calc(100vw - 76px))}
+}
+@media(max-width:560px){
+ .map-only{--rail-width:42px}
+ .map-only .view-rail{width:var(--rail-width);padding:6px 2px 58px;gap:4px}
+ .map-only .view-rail button{width:36px;min-height:40px}
+ .map-only .view-rail button span{font-size:7px}
+ .map-only .map-label{left:calc(var(--rail-width) + 8px)}
+ .map-only.monitor-dashboard{--hud-side-width:calc(50vw - 30px)}
+ .monitor-dashboard .kmoni-reference-feed{top:auto;right:8px;bottom:50px;width:var(--hud-side-width);height:32vh}
+ .monitor-dashboard .weather-dashboard-panel{top:auto;left:calc(var(--rail-width) + 8px);right:auto;bottom:50px;width:var(--hud-side-width);height:32vh;padding:8px}
+ .monitor-dashboard .kmoni-reference-summary{left:calc(var(--rail-width) + 8px);top:52px;width:min(205px,52vw)}
+ .monitor-dashboard .kmoni-reference-local{display:none}
+ .monitor-dashboard .kmoni-reference-observed{right:8px;bottom:calc(32vh + 62px);width:var(--hud-side-width);max-height:16vh}
+ .monitor-dashboard.shaking-live .kmoni-reference-feed,.monitor-dashboard.shaking-live .weather-dashboard-panel{display:none}
+ .monitor-dashboard.shaking-live .kmoni-reference-observed{right:8px;bottom:54px;width:min(190px,48vw)}
+ .map-only .kmoni-status{left:calc(var(--rail-width) + 6px);right:auto;bottom:8px;max-width:calc(100vw - 180px);font-size:8px}
+ .map-only .kmoni-clock{right:8px;bottom:8px;padding:3px 5px}
+ .app-view-weather.update-focused .kmoni-clock,.app-view-earthquake .kmoni-clock{left:calc(var(--rail-width) + 7px);right:auto}
+ .map-only .kmoni-clock time{font-size:12px}
+ .monitor-dashboard .kmoni-reference-scale{left:calc(var(--rail-width) + 5px);bottom:33px;height:145px;width:36px}
+ .monitor-dashboard .kmoni-reference-scale-body{height:118px}
+ .app-view-earthquake .quake-list,.app-view-earthquake .quake-details,.app-view-home .quake-details,.app-view-home .eew-detail-overlay{left:calc(var(--rail-width) + 7px);right:7px;top:auto;bottom:52px;width:auto;max-height:48vh;padding:11px}
+ .app-view-tsunami .quake-list,.app-view-weather .warning-panel,.app-view-weather.update-focused .warning-panel{left:calc(var(--rail-width) + 7px);right:7px;top:52px;bottom:50px;width:auto;max-height:none;padding:12px}
+ .map-only .minimal-controls{right:8px;bottom:8px}
+ .map-only .minimal-controls button{width:32px;height:32px}
+}
+
+/* Keep the paired Home lists in equal, non-overlapping halves. */
+.monitor-dashboard .kmoni-reference-feed{
+  top:10px;right:14px;bottom:auto;height:calc(50vh - 35px);max-height:none;
+  box-sizing:border-box;zoom:1!important
+}
+.monitor-dashboard .weather-dashboard-panel{
+  top:calc(50vh - 15px);right:14px;bottom:auto;height:calc(50vh - 35px);max-height:none;
+  box-sizing:border-box;overflow:auto;zoom:1!important
+}
+.monitor-dashboard .kmoni-reference-local{display:none!important}
+.monitor-dashboard .minimal-controls{display:none!important}
+.monitor-dashboard .kmoni-reference-feed>header{min-height:44px;box-sizing:border-box}
+.monitor-dashboard .weather-dashboard-panel .section-title{min-height:32px;align-items:center;padding-bottom:5px;border-bottom:1px solid var(--hud-line)}
+.monitor-dashboard .weather-dashboard-panel .prefecture-row{min-height:34px;box-sizing:border-box;padding:6px 8px;border-bottom:1px solid rgba(218,231,241,.13)}
+.monitor-dashboard .kmoni-reference-quakes button{min-height:42px;box-sizing:border-box;padding:5px 8px}
+.monitor-dashboard .kmoni-reference-level{width:30px;height:30px;min-height:30px;border:1px solid var(--hud-line);border-radius:3px;background:rgba(115,201,193,.14)!important;color:var(--hud-text);font-size:17px;text-shadow:none}
+.monitor-dashboard .kmoni-reference-quakes button em{font-size:13px}
+@media(max-width:560px){
+ .monitor-dashboard .kmoni-reference-feed{left:calc(var(--rail-width) + 7px);right:8px;top:8px;height:calc(50vh - 32px);width:auto}
+ .monitor-dashboard .weather-dashboard-panel{left:calc(var(--rail-width) + 7px);right:8px;top:calc(50vh - 14px);bottom:auto;height:calc(50vh - 32px);width:auto;padding:8px}
+ .monitor-dashboard .kmoni-reference-quakes button{min-height:36px;grid-template-columns:26px minmax(0,1fr) auto;gap:5px;padding:3px 5px}
+ .monitor-dashboard .kmoni-reference-level{width:24px;height:24px;min-height:24px;font-size:14px}
+ .monitor-dashboard .kmoni-reference-quakes button strong{font-size:9px}
+ .monitor-dashboard .kmoni-reference-quakes button small{font-size:7px}
+ .monitor-dashboard .kmoni-reference-quakes button em{font-size:11px}
+}
+
+.weather-stack,.home-instruments{display:contents}
+.map-only.app-view-weather:not(.update-focused) .weather-stack{
+ position:absolute;inset:14px auto 14px calc(var(--rail-width) + 16px);
+ width:min(320px,32vw);display:grid;grid-template-rows:minmax(0,1fr);
+ z-index:7;pointer-events:none
+}
+.map-only.app-view-weather:not(.update-focused) .weather-stack>.warning-panel{
+ position:static!important;box-sizing:border-box;min-height:0;max-height:none;width:100%!important;
+ margin:0;zoom:1!important;pointer-events:auto;overflow:auto
+}
+.map-only.app-view-tsunami .quake-list{
+ left:calc(var(--rail-width) + 16px)!important;zoom:1!important;overflow:auto
+}
+.home-instruments:has(.home-tsunami){
+ position:absolute;left:calc(var(--rail-width) + 14px);top:51px;bottom:224px;
+ width:268px;display:flex;flex-direction:column;gap:12px;pointer-events:none
+}
+.map-only .home-instruments:has(.home-tsunami) .kmoni-reference-summary{
+ position:relative;inset:auto;width:100%;box-sizing:border-box;flex:none
+}
+.home-instruments:has(.home-tsunami) .kmoni-reference-feed,
+.home-instruments:has(.home-tsunami) .kmoni-reference-observed{position:fixed;pointer-events:auto}
+.home-tsunami,.lpgm-notice{
+ box-sizing:border-box;overflow:auto;pointer-events:auto;z-index:9;
+ background:rgba(20,27,35,.6);backdrop-filter:blur(24px);border:1px solid var(--hud-line);
+ border-radius:8px;color:var(--hud-text);padding:12px;font-size:12px
+}
+.home-tsunami{min-height:0;flex:1}
+.lpgm-notice{position:absolute;right:14px;top:14px;max-height:calc(100vh - 84px);width:min(480px,40vw);z-index:24}
+.lpgm-notice>header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.lpgm-notice>header strong{margin-right:auto}
+.lpgm-notice button{background:transparent;color:inherit;border:1px solid var(--hud-line);padding:5px 9px;cursor:pointer}
+.map-only:has(.lpgm-notice) :is(.kmoni-reference-feed,.quake-list,.quake-details),.map-only:has(.lpgm-notice) .weather-dashboard-panel:not(.weather-stack *){visibility:hidden}
+@media(max-height:700px){
+ .home-instruments:has(.home-tsunami){top:14px;bottom:190px}
+ .home-instruments:has(.home-tsunami) .kmoni-reference-scale{height:140px;bottom:24px}
+}
+
+.app-view-home .quake-list:not(.eew-overview){left:auto;right:14px;top:14px;bottom:auto;width:min(330px,29vw);max-height:48vh;padding:12px;border-radius:8px;background:var(--hud-glass)!important;overflow:auto}
+.app-view-home .quake-list:not(.eew-overview){z-index:30}
+
+.map-only.app-view-weather {
+ --weather-legend-bottom:calc(12px + 54px * var(--ui-scale));
+}
+.map-only.app-view-weather .weather-stack>.warning-level-legend{
+ position:fixed;
+ inset:auto calc(14px / var(--ui-scale)) calc(var(--weather-legend-bottom) / var(--ui-scale)) auto;
+ box-sizing:border-box;
+ width:min(260px,42vw / var(--ui-scale));
+ padding:10px 12px;
+ border:1px solid var(--hud-line);
+ border-radius:8px;
+ font-size:10px;
+ z-index:7;
+}
+.map-only.app-view-weather .warning-level-legend>strong{margin-bottom:5px;font-size:11px}
+.map-only.app-view-weather .warning-level-legend>div{gap:7px;margin:4px 0;line-height:1.25}
+.map-only.app-view-weather .warning-level-legend>div>b{flex:none;font-variant-numeric:tabular-nums}
+.map-only.app-view-weather .warning-level-legend>p{display:none}
+.map-only.app-view-weather.update-focused .weather-stack:has(>.warning-level-legend){
+ position:absolute;
+ inset:14px 14px var(--weather-legend-bottom) auto;
+ width:min(calc(390px * var(--ui-scale)),max(34vw,260px),calc(100vw - var(--rail-width) - 28px));
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows:minmax(0,1fr) auto;
+ gap:12px;
+ z-index:7;
+ pointer-events:none;
+}
+.map-only.app-view-weather.update-focused .weather-stack:has(>.warning-level-legend)>.warning-panel{
+ position:static;
+ box-sizing:border-box;
+ width:100%;
+ max-width:none;
+ min-height:0;
+ max-height:none;
+ margin:0;
+ overflow:auto;
+ pointer-events:auto;
+ grid-area:1 / 1;
+}
+.map-only.app-view-weather.update-focused .weather-stack>.warning-level-legend{
+ position:static;
+ grid-area:2 / 1;
+ justify-self:end;
+ max-width:100%;
+}
+
+/* Native horizontal grips let the two Home cards be sized independently. */
+.map-only.monitor-dashboard .kmoni-reference-feed,
+.map-only.monitor-dashboard .weather-dashboard-panel{
+ resize:horizontal;min-width:210px;max-width:min(42vw,560px);overflow:auto
+}
+@media(max-width:560px){
+ .map-only.monitor-dashboard .kmoni-reference-feed,.map-only.monitor-dashboard .weather-dashboard-panel{resize:none}
+}
+
+.map-only {
+ --ui-scale:var(--neq-ui-scale,1);
+ --rail-width:calc(48px * var(--ui-scale));
+}
+.map-only .view-rail button { zoom:var(--ui-scale) }
+.map-only :is(.kmoni-clock,.home-tsunami,.lpgm-notice,.sound-dialog,.typhoon-map-name) {
+ zoom:var(--ui-scale);
+}
+.map-only .sound-dialog { max-height:calc((100dvh - 32px) / var(--ui-scale)) }
+.map-only .lpgm-notice { max-height:calc((100dvh - 84px) / var(--ui-scale)) }
+.map-only.app-view-weather:not(.update-focused) .weather-stack>.warning-panel,
+.map-only.app-view-tsunami .quake-list { zoom:var(--ui-scale)!important }
+.map-only.app-view-tsunami .quake-list {
+ left:calc((var(--rail-width) + 16px) / var(--ui-scale))!important;
+}
+
+.map-only.monitor-dashboard {
+ --home-panel-width:min(calc(var(--hud-side-width) * max(1,var(--ui-scale))),42vw);
+}
+.map-only.monitor-dashboard .weather-stack:has(>.home-quake-list) {
+ position:absolute;
+ inset:10px 14px 48px auto;
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows:repeat(2,minmax(0,1fr));
+ gap:10px;
+ width:var(--home-panel-width);
+ pointer-events:none;
+ z-index:7;
+}
+.map-only.monitor-dashboard .weather-stack:has(>.home-quake-list)>:is(.home-quake-list,.weather-dashboard-panel) {
+ position:relative;
+ inset:auto;
+ box-sizing:border-box;
+ width:100%;
+ min-width:0;
+ max-width:100%;
+ height:100%;
+ min-height:0;
+ max-height:100%;
+ margin:0;
+ overflow:auto;
+ resize:none;
+ pointer-events:auto;
+ zoom:var(--ui-scale)!important;
+}
+.map-only.monitor-dashboard .weather-stack>.home-quake-list { grid-area:1 / 1 }
+.map-only.monitor-dashboard .weather-stack:has(>.home-quake-list)>.weather-dashboard-panel { grid-area:2 / 1 }
+.map-only.monitor-dashboard .weather-stack>.home-quake-list .quake-subtabs {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:5px;
+ margin:0 0 10px;
+}
+.map-only.monitor-dashboard .weather-stack>.home-quake-list .quake-subtabs button {
+ min-width:0;
+ min-height:34px;
+ padding:5px;
+}
+.map-only.monitor-dashboard .weather-stack>.home-quake-list .quake-filter { margin-inline:0 }
+.map-only.monitor-dashboard .weather-stack>.home-quake-list .quake-events button {
+ min-height:0;
+ padding:6px;
+}
+.map-only.monitor-dashboard .weather-stack>.home-quake-list .quake-intensity {
+ flex-basis:38px;
+ height:38px;
+ font-size:18px;
+}
+.map-only.app-view-home:has(.lpgm-notice) .weather-stack>.weather-dashboard-panel { visibility:hidden }
+.map-only.monitor-dashboard:not(.shaking-live) .kmoni-clock {
+ right:calc((var(--home-panel-width) + 24px) / var(--ui-scale));
+}
+@media(max-width:560px){
+ .map-only { --rail-width:calc(42px * var(--ui-scale)) }
+ .map-only.monitor-dashboard .weather-stack:has(>.home-quake-list) {
+  width:auto;
+  left:calc(var(--rail-width) + 8px);
+  right:8px;
+ }
+ .map-only.monitor-dashboard:not(.shaking-live) .kmoni-clock { right:8px }
+}

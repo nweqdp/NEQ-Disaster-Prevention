@@ -1,0 +1,10 @@
+const fs=require('fs'),ts=require('typescript'),assert=require('node:assert/strict');const out={};new Function('exports','require',ts.transpileModule(fs.readFileSync('app/eew-waves.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(out,require);
+const now=Date.now(),r={id:'test',serial:1,origin:new Date(now-20000).toISOString(),issued:new Date(now).toISOString(),position:[140,35],depth:10,magnitude:7};
+assert.equal(out.waveRadius(1,10,6),0);assert.ok(out.waveRadius(20,10,6)>out.waveRadius(20,10,3.5));
+for(const [m,c] of [[1,'#36c98f'],[3.9,'#36c98f'],[4,'#f2cd46'],[4.9,'#f2cd46'],[5,'#ff963c'],[5.9,'#ff963c'],[6,'#ed3b32'],[6.9,'#ed3b32'],[7,'#c026d3'],[8,'#c026d3']])assert.equal(out.magnitudeColor(m),c);
+assert.equal(out.magnitudeColor(null),'#ffa348');
+const f=out.waveFeatures(r,now);assert.equal(f.features.length,3);const p=f.features.find(x=>x.properties.wave==='P'),area=f.features.find(x=>x.properties.wave==='S-area'),s=f.features.find(x=>x.properties.wave==='S');assert.equal(p.geometry.coordinates.length,129);assert.equal(area.geometry.type,'Polygon');assert.equal(area.properties.color,'#c026d3');assert.equal(s.properties.color,'#c026d3');
+const radiusAt=x=>(x.geometry.coordinates[0][1]-35)*Math.PI/180*6371;assert.ok(Math.abs(radiusAt(p)-out.waveRadius(20,10,6))<.001);
+assert.deepEqual(out.waveFeatures({...r,serial:2,issued:new Date(now+1000).toISOString()},now),f);assert.ok(radiusAt(out.waveFeatures(r,now+1000).features.find(x=>x.properties.wave==='P'))>radiusAt(p));
+for(const patch of [{plum:true},{cancelled:true},{origin:null},{depth:null},{depth:-1},{position:null},{origin:'bad'},{origin:new Date(now+1000).toISOString()},{origin:new Date(now-601000).toISOString()}])assert.equal(out.waveFeatures({...r,...patch},now).features.length,0);
+assert.equal(out.waveFeatures({...r,depth:100},now).features.length,1);console.log('P/S geometry, magnitude bands, expansion, depth, continuity, PLUM/cancellation and missing-time tests passed.');

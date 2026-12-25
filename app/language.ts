@@ -1,0 +1,40 @@
+export type Language = 'en' | 'ja';
+const prefectures = '北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ');
+export function prefectureName(iso:string,name:string,language:Language){return language==='ja'?(prefectures[Number(iso.replace('JP-',''))-1]||name):name;}
+const ja:Record<string,string>={
+ 'No warnings or advisories':'警報・注意報なし',
+ 'Level 2 Advisory / Advisory':'レベル2 注意報・注意報',
+ 'Level 3 Warning / Warning':'レベル3 警報・警報',
+ 'Level 4 Urgent Warning':'レベル4 危険警報',
+ 'Level 5 Emergency Warning / Emergency Warning':'レベル5 特別警報・特別警報',
+ 'Weather warnings and typhoon information':'気象警報・注意報と台風情報',
+ 'JAPAN METEOROLOGICAL AGENCY':'気象庁', 'Weather warnings':'気象警報・注意報',
+ 'DEMO · SAMPLE DATA':'デモ・サンプルデータ', 'IMPORTED XML':'読み込んだXML',
+ 'AWAITING / STALE DATA':'受信待ち・更新遅延', 'JMA XML FEED':'気象庁XML配信',
+ 'Checked':'確認時刻', 'Issued':'発表時刻', 'Not yet received':'未受信',
+ 'Last received reports remain visible.':'最後に受信した情報を表示しています。',
+ 'Warning service unavailable':'警報情報を取得できません', 'Invalid warning response':'受信した警報情報の形式が正しくありません',
+ 'Unable to update warning data.':'警報情報を更新できません。', 'Technical details':'詳細情報',
+ 'Illustrative warnings only. These are not current weather conditions.':'表示はデモ用の警報です。現在の気象状況を示すものではありません。',
+ 'Warning levels':'警報の種別・レベル', 'Level 5 emergency':'レベル5 特別警報',
+ 'Danger / emergency':'危険警報・特別警報', 'Advisory':'注意報', 'Warning':'警報',
+ 'Color shows the highest severity reported within each prefecture. Legacy categories do not imply an evacuation level.':'各都道府県内で受信した情報のうち、最も高い危険度を色で表示します。従来の警報種別を避難の警戒レベルに読み替えるものではありません。',
+ 'Warnings & advisories':'警報・注意報一覧', 'All regions':'一覧に戻る', 'prefectures':'都道府県',
+ 'Choose prefecture':'都道府県を選択', 'All affected prefectures':'発表のある都道府県すべて',
+ 'Connecting to the warning service…':'警報情報に接続しています…',
+ 'No active warnings in received reports.':'受信した情報に発表中の警報・注意報はありません。',
+ 'No report received for this prefecture.':'この都道府県の情報はまだ受信していません。',
+ 'No active warnings in the reports received so far.':'これまでに受信した情報に発表中の警報・注意報はありません。',
+ 'prefectures covered by received reports. Gray regions have no active mapped warning.':'都道府県の情報を受信済みです。灰色の地域には、地図に反映される発表中の警報・注意報はありません。',
+ 'Typhoon information':'台風情報', 'Pressure unavailable':'気圧情報なし', 'Wind unavailable':'風速情報なし',
+ 'No recent typhoon report received.':'最近の台風情報は受信していません。',
+ 'unrecognized area or warning entries could not be mapped.':'件の地域・警報情報を認識できず、地図に反映できませんでした。',
+ 'Official JMA warnings ↗':'気象庁の警報・注意報 ↗',
+ 'Loading ADM1 boundaries…':'行政区域の地図を読み込んでいます…',
+ 'Map data could not load. Reload to retry.':'地図データを読み込めませんでした。再読み込みしてください。',
+ 'Unable to start the map. WebGL is required.':'地図を起動できません。WebGL対応のブラウザーが必要です。',
+ 'ADM1 World Map':'ADM1 世界地図', 'JAPAN WEATHER WARNINGS':'日本の気象警報・注意報',
+ 'Map controls':'地図の操作', 'Zoom in':'拡大', 'Zoom out':'縮小', 'Japan home view':'日本の全体表示',
+};
+export function translate(language:Language,text:string){return language==='ja'?(ja[text]||text):text;}
+

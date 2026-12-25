@@ -1,0 +1,285 @@
+/* NERV-inspired control-room theme adapted from WEQ-DP. This styles the
+   existing map, panels, controls, and settings without changing data sources. */
+.map-only{
+ --nerv-bg:#22262b;
+ --nerv-panel:rgba(22,27,32,.96);
+ --nerv-panel-soft:rgba(30,36,42,.96);
+ --nerv-line:#4b555f;
+ --nerv-text:#f1f3f5;
+ --nerv-muted:#aab3bd;
+ --nerv-cyan:#56dcff;
+ --nerv-amber:#ff9f43;
+ --nerv-red:#ff3e4d;
+ --nerv-green:#42d6aa;
+ background:var(--nerv-bg)!important;
+ color:var(--nerv-text);
+ font-family:"Yu Gothic UI","Meiryo","Segoe UI",sans-serif;
+}
+.map-only .map-label{font-family:"Yu Gothic UI","Meiryo",sans-serif;font-size:11px;letter-spacing:.16em;color:#e4e7ea;text-transform:uppercase;text-shadow:0 1px 5px #000}
+.map-only .map-label span{margin-top:7px;font:9px/1.4 Consolas,"Yu Gothic UI",sans-serif;letter-spacing:.11em;color:#9ba6b1}
+.map-only .warning-panel,.map-only .quake-list,.map-only .quake-details,.map-only .eew-detail-overlay{
+ color:var(--nerv-text)!important;
+ background:var(--nerv-panel)!important;
+ background-color:var(--nerv-panel)!important;
+ border:1px solid var(--nerv-line)!important;
+ border-radius:14px!important;
+ backdrop-filter:blur(22px) saturate(115%)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(115%)!important;
+ box-shadow:0 16px 48px #0009,inset 0 1px #ffffff12!important;
+ font-family:"Yu Gothic UI","Meiryo","Segoe UI",sans-serif;
+}
+.map-only .warning-panel{padding:20px 18px;border-top:2px solid #69747f!important}
+.map-only .quake-list.eew-overview{border-top:2px solid var(--nerv-cyan)!important}
+.map-only .eew-detail-overlay{border:1px solid var(--nerv-amber)!important;border-top:2px solid var(--nerv-amber)!important;background:rgba(20,25,30,.97)!important}
+.map-only .eew-panel{color:var(--nerv-text)}
+.map-only .eew-overview-card .eyebrow,.map-only .eew-header .eyebrow{color:var(--nerv-cyan)!important;font:700 9px/1.4 Consolas,"Yu Gothic UI",sans-serif;letter-spacing:.13em}
+.map-only .eew-overview-card>header>b[data-active],.map-only .eew-status-strip strong{color:var(--nerv-amber)!important}
+.map-only .eew-location h2,.map-only .eew-overview-card h2,.map-only .warning-panel h1,.map-only .quake-details h1{color:var(--nerv-text);font-weight:650;letter-spacing:-.025em}
+.map-only .eew-issued,.map-only .eew-report-meta span,.map-only .eew-overview-note,.map-only .eew-location>small,.map-only .eew-hero-metrics small{color:var(--nerv-muted)}
+.map-only .eew-status-strip{border:1px solid color-mix(in srgb,var(--nerv-amber),transparent 55%)!important;border-left:3px solid var(--nerv-amber)!important;border-radius:5px!important;background:linear-gradient(100deg,#ff9f431b,#ffffff03)!important}
+.map-only .eew-hero-metrics>div{border:0!important;border-bottom:1px solid #ffffff20!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.map-only .eew-hero-metrics strong,.map-only .eew-overview-stats strong{font-family:Consolas,"Yu Gothic UI",monospace;font-variant-numeric:tabular-nums}
+.map-only .eew-intensity,.map-only .eew-overview-stats>div:last-child strong{color:var(--nerv-amber)!important}
+.map-only .eew-wave-strip,.map-only .eew-overview-update,.map-only .eew-details,.map-only .quake-events button,.map-only .radar-control,.map-only .tsunami-row,.map-only .tsunami-observations article,.map-only .lpgm-maximum{
+ border:1px solid #46515c!important;border-radius:6px!important;background:var(--nerv-panel-soft)!important;box-shadow:inset 0 1px #ffffff0a!important;
+}
+.map-only .eew-wave-p{background:var(--nerv-cyan)!important;box-shadow:0 0 8px #56dcff70!important}
+.map-only .eew-wave-s{background:var(--nerv-amber)!important;box-shadow:0 0 8px #ff9f4370!important}
+.map-only .eew-wave-strip small,.map-only .eew-report-meta,.map-only .eew-details dt{font-family:Consolas,"Yu Gothic UI",monospace;letter-spacing:.035em}
+.map-only .quake-tabs button,.map-only .warning-panel button,.map-only .warning-panel select,.map-only .radar-control button,.map-only .sound-dialog button,.map-only .minimal-controls button,.map-only .map-menu-trigger{
+ border:1px solid #4b5661!important;border-radius:5px!important;background:rgba(26,32,38,.96)!important;color:#d8dde2!important;box-shadow:none!important;transition:border-color .16s ease,background-color .16s ease,color .16s ease;
+}
+.map-only .quake-tabs button:hover,.map-only .warning-panel button:hover,.map-only .radar-control button:hover,.map-only .minimal-controls button:hover,.map-only .map-menu-trigger:hover{background:#343c44!important;border-color:#8a969f!important;color:#fff!important}
+/* Keep affected-prefecture entries as the original simple list rows. */
+.map-only .warning-panel .prefecture-row{width:100%;padding:12px 0!important;border:0!important;border-bottom:1px solid #ffffff0c!important;border-radius:0!important;background:none!important;color:inherit!important;box-shadow:none!important;text-align:left}
+.map-only .warning-panel .prefecture-row:hover{background:#ffffff06!important;border-color:transparent transparent #ffffff0c!important;color:inherit!important}
+.map-only .quake-tabs button[aria-selected="true"],.map-only .quake-list.eew-overview .quake-tabs button[aria-selected="true"]{border-color:var(--nerv-cyan)!important;background:#17313a!important;color:var(--nerv-cyan)!important;box-shadow:inset 0 -2px var(--nerv-cyan)!important}
+.map-only .quake-list.eew-overview .quake-tabs button[aria-selected="true"]:has(+ button){box-shadow:inset 0 -2px var(--nerv-cyan)!important}
+.map-only .quake-tabs button[style*="255, 91, 100"],.map-only .quake-tabs button[style*="255, 223, 88"]{background:#39271c!important;box-shadow:inset 0 -2px var(--nerv-amber)!important}
+.map-only .warning-panel a,.map-only .quake-details a,.map-only .radar-control a,.map-only .typhoon-panel-link{color:var(--nerv-cyan)!important}
+.map-only .warning-panel .feed-status,.map-only .quake-heading,.map-only .eew-report-meta,.map-only .quake-checked{font-family:Consolas,"Yu Gothic UI",monospace;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+.map-only .warning-level-legend{font-family:"Yu Gothic UI","Meiryo",sans-serif;text-shadow:0 1px 4px #000}
+.map-only .map-menu-popup{border-radius:7px!important;background:rgba(21,26,31,.98)!important;border-color:var(--nerv-line)!important}
+.map-only .map-menu-option[data-highlighted]{background:#303941!important}
+.map-only .map-menu-option[data-checked]{color:var(--nerv-cyan)!important}
+.map-only .minimal-controls button{width:46px;height:44px;border-radius:5px!important;font-family:Consolas,monospace}
+.map-only .minimal-controls button:focus-visible,.map-only button:focus-visible,.map-only select:focus-visible{outline:2px solid var(--nerv-cyan)!important;outline-offset:2px}
+.map-only .map-loading,.map-only .region-tooltip,.map-only .eew-map-label,.map-only .typhoon-map-name,.map-only .kmoni-status,.map-only .maplibregl-ctrl-attrib{
+ color:#e8edf1!important;background:rgba(22,27,32,.95)!important;border:1px solid #4b5661!important;border-radius:5px!important;box-shadow:0 8px 25px #0007!important;
+}
+.map-only .kmoni-status i{background:var(--nerv-green)!important;box-shadow:0 0 8px #42d6aa80}
+.map-only .kmoni-status a{color:var(--nerv-cyan)!important}
+.map-only .typhoon-center{color:var(--nerv-cyan)!important}
+.map-only .typhoon-map-name{font:11px Consolas,"Yu Gothic UI",sans-serif!important}
+.map-only .quake-epicenter,.map-only .eew-epicenter{filter:drop-shadow(0 0 5px #000)!important}
+.map-only .sound-dialog{background:rgba(20,25,30,.98)!important;border:1px solid var(--nerv-line)!important;border-radius:10px!important}
+.map-only .warning-panel input,.map-only .warning-panel select,.map-only .sound-dialog input{background:#14191e!important;color:var(--nerv-text)!important;border-color:#4b5661!important;border-radius:4px!important}
+@media(max-width:700px){
+ .map-only .warning-panel{border-radius:12px!important;padding:16px!important}
+ .map-only .quake-list,.map-only .quake-details,.map-only .eew-detail-overlay{border-radius:12px!important}
+ .map-only .map-label{font-size:10px}
+ .map-only .minimal-controls button{width:40px;height:38px}
+}
+
+/* Carry the same control-room language through every operational tab. */
+.map-only .quake-tabs{gap:5px;margin-bottom:18px}
+.map-only .quake-tabs button{min-height:38px;padding:8px 7px;border-radius:4px!important;font:600 11px/1.2 "Yu Gothic UI","Meiryo",sans-serif;letter-spacing:.015em}
+.map-only .quake-tabs button[aria-selected="true"]{box-shadow:inset 0 -2px var(--nerv-cyan)!important}
+.map-only .quake-panel-heading .eyebrow,.map-only .quake-heading>span:first-child,.map-only .quake-filter>span,.map-only .quake-checked,.map-only .eew-overview-card .eyebrow,.map-only .eew-report-meta,.map-only .sim-credit{font-family:Consolas,"Yu Gothic UI",monospace;letter-spacing:.06em}
+.map-only .quake-panel-heading h1,.map-only .quake-details h1,.map-only .lpgm-panel h1,.map-only .shaking-panel h1{color:var(--nerv-text);font-weight:650;letter-spacing:-.025em}
+.map-only .quake-metrics{padding:13px 0;border-top:1px solid #ffffff20;border-bottom:1px solid #ffffff20}
+.map-only .quake-metrics>div{min-width:0}
+.map-only .quake-metrics strong{font-family:Consolas,"Yu Gothic UI",monospace;font-variant-numeric:tabular-nums;color:var(--nerv-text)}
+.map-only .quake-metrics>div:nth-child(2) strong{color:var(--nerv-cyan)}
+.map-only .quake-legend{gap:8px 10px}
+.map-only .quake-legend>span{display:inline-flex;align-items:center;gap:5px;font-size:11px}
+.map-only .quake-legend i{width:10px;height:10px;margin:0;border:1px solid #ffffff30;border-radius:2px}
+.map-only .quake-areas>div,.map-only .shaking-prefecture{border-color:#ffffff20}
+.map-only .quake-areas b,.map-only .shaking-prefecture>span{font-family:Consolas,"Yu Gothic UI",monospace;font-variant-numeric:tabular-nums}
+.map-only .quake-filter{border-radius:5px;background:rgba(255,255,255,.025)}
+.map-only .quake-filter button{border-radius:3px;background:transparent;color:#c4cbd2;border-color:#59636d}
+.map-only .quake-filter button[aria-pressed="true"]{background:#17313a;color:var(--nerv-cyan);border-color:var(--nerv-cyan)}
+.map-only .quake-events button{border-radius:5px!important;border-color:#48535d!important;background:rgba(30,36,42,.92)!important}
+.map-only .quake-events button:hover{border-color:#75818c!important;background:#2c343c!important}
+.map-only .quake-intensity{border-radius:4px;box-shadow:none}
+.map-only .quake-event-side b,.map-only .quake-event-main strong{font-variant-numeric:tabular-nums}
+.map-only .eew-overview-card{margin-top:16px}
+.map-only .eew-overview-card h2{margin-top:18px;color:var(--nerv-text)}
+.map-only .eew-overview-stats{border-color:#ffffff20}
+.map-only .eew-overview-stats strong,.map-only .eew-hero-metrics strong{font-family:Consolas,"Yu Gothic UI",monospace;font-variant-numeric:tabular-nums}
+.map-only .eew-overview-update{border-radius:4px;border-left:3px solid var(--nerv-amber)!important}
+.map-only .eew-empty{border-radius:4px;border-color:#46515c;background:#1e242a}
+.map-only .eew-empty strong{color:var(--nerv-text)}
+.map-only .eew-details{border-radius:5px}
+.map-only .eew-details summary{font-family:"Yu Gothic UI","Meiryo",sans-serif}
+.map-only .eew-details dl div{border-radius:3px;background:#ffffff08}
+.map-only .eew-region{border-color:#ffffff20}
+.map-only .eew-region strong{color:var(--nerv-text)}
+.map-only .eew-disclaimer,.map-only .eew-cancel-note{color:var(--nerv-muted)}
+.map-only .shaking-message{border-left:3px solid var(--nerv-cyan)!important;background:linear-gradient(90deg,#56dcff14,transparent);padding:11px 12px}
+.map-only .kmoni-size-control{border:1px solid #46515c;border-radius:5px;background:#1e242a}
+.map-only .kmoni-size-control output{color:var(--nerv-cyan);font-family:Consolas,monospace}
+.map-only .kmoni-size-control input{accent-color:var(--nerv-cyan)}
+.map-only .tsunami-panel>header{padding-bottom:10px;border-bottom:1px solid #ffffff20;color:var(--nerv-cyan);font:700 11px Consolas,"Yu Gothic UI",monospace;letter-spacing:.08em;text-transform:uppercase}
+.map-only .tsunami-level,.map-only .tsunami-observations{border-width:1px!important;border-radius:5px!important}
+.map-only .tsunami-level h3,.map-only .tsunami-observations h3{font-size:12px;letter-spacing:.025em}
+.map-only .tsunami-row,.map-only .tsunami-observations article{border-radius:0!important}
+.map-only .tsunami-row b,.map-only .tsunami-observations article b{font-family:Consolas,"Yu Gothic UI",monospace;font-variant-numeric:tabular-nums}
+.map-only .tsunami-observations article.latest{box-shadow:inset 3px 0 var(--nerv-cyan)}
+.map-only .lpgm-maximum{border-left-width:3px!important;border-radius:4px!important;background:linear-gradient(90deg,#ffffff08,transparent)!important}
+.map-only .lpgm-maximum strong{font-family:Consolas,"Yu Gothic UI",monospace}
+.map-only .sim-panel,.map-only .sim-controls,.map-only .eew-test-controls{color:var(--nerv-text);background:rgba(22,27,32,.97)!important;border:1px solid var(--nerv-line)!important;border-radius:8px!important;box-shadow:0 16px 48px #0009,inset 0 1px #ffffff12!important}
+.map-only .sim-banner{background:#382817f5;color:var(--nerv-amber);border-bottom:1px solid #ff9f4366;font:700 11px Consolas,"Yu Gothic UI",monospace;letter-spacing:.08em}
+.map-only .sim-panel h1,.map-only .sim-panel h2,.map-only .eew-test-controls header strong{color:var(--nerv-amber)}
+.map-only .sim-panel button,.map-only .sim-panel select,.map-only .eew-test-controls button,.map-only .eew-test-controls input,.map-only .eew-test-controls select{border-radius:4px!important;border-color:#4b5661!important;background:#171c21!important;color:var(--nerv-text)!important}
+.map-only .sim-panel button:hover,.map-only .eew-test-controls button:hover{border-color:var(--nerv-cyan)!important}
+.map-only .sim-plum{border-color:var(--nerv-amber);border-radius:4px}
+.map-only .sim-controls{backdrop-filter:blur(22px) saturate(115%);-webkit-backdrop-filter:blur(22px) saturate(115%)}
+.map-only .sound-dialog{color:var(--nerv-text)!important;background:rgba(22,27,32,.98)!important;border:1px solid var(--nerv-line)!important;border-radius:8px!important}
+.map-only .sound-dialog h2,.map-only .sound-dialog legend{color:var(--nerv-cyan)}
+.map-only .sound-dialog fieldset{border-color:#46515c;border-radius:4px}
+.map-only .sound-dialog button{border-radius:4px!important}
+.map-only .eew-map-label{border-color:var(--nerv-amber)!important;border-radius:4px!important;font:700 10px Consolas,"Yu Gothic UI",sans-serif;letter-spacing:.04em}
+.map-only .quake-error,.map-only [role="alert"]{color:#ff9b91}
+
+/* Give the left navigation card enough room for its six primary tabs. */
+.map-only .quake-list:not(.eew-overview):not(:has(.quake-filter)){
+ width:310px;
+ padding:20px 18px 22px;
+ border-radius:16px!important;
+}
+.map-only .quake-list:not(.eew-overview):not(:has(.quake-filter)) .quake-tabs{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;
+ margin:0 0 20px;
+}
+.map-only .quake-list:not(.eew-overview):not(:has(.quake-filter)) .quake-tabs button{
+ min-height:44px;
+ padding:9px 6px;
+ font-size:13px;
+ line-height:1.25;
+}
+.map-only .quake-list:not(.eew-overview):not(:has(.quake-filter)) .quake-tabs button[aria-selected="true"]{
+ border-color:var(--nerv-cyan)!important;
+ background:linear-gradient(180deg,#17313a,#1c292f)!important;
+ color:var(--nerv-cyan)!important;
+ box-shadow:inset 0 -2px var(--nerv-cyan),inset 0 1px #ffffff12!important;
+}
+.map-only .quake-list:not(.eew-overview):not(:has(.quake-filter))>.pgr-tab-content>p{
+ margin:0;
+ font-size:14px;
+ line-height:1.55;
+ color:#dce3e9;
+}
+@media(max-width:700px){
+ .map-only .quake-list:not(.eew-overview):not(:has(.quake-filter)){
+  width:auto;
+  padding:14px 12px;
+ }
+ .map-only .quake-list:not(.eew-overview):not(:has(.quake-filter)) .quake-tabs{gap:6px;margin-bottom:13px}
+ .map-only .quake-list:not(.eew-overview):not(:has(.quake-filter)) .quake-tabs button{min-height:40px;font-size:12px}
+}
+
+/* WILLE panel-sweep transition carried over from WEQ-DP. */
+.wille-flash-layer{position:absolute;z-index:20;inset:0;overflow:hidden;pointer-events:none;visibility:hidden;clip-path:inset(0 round 8px)}
+.wille-flashing .wille-flash-layer{visibility:visible}
+.wille-slice{position:absolute;left:-24%;width:150%;height:35%;background:linear-gradient(100deg,transparent 0%,rgba(22,140,255,.14) 22%,rgba(97,220,255,.88) 50%,rgba(22,140,255,.34) 74%,transparent 100%);border-top:1px solid rgba(177,244,255,.95);border-bottom:1px solid rgba(70,194,255,.72);box-shadow:0 0 24px rgba(32,168,255,.52);transform:translateX(-125%) skewX(-17deg)}
+.wille-slice-top{top:-2%;animation-delay:0s!important}
+.wille-slice-mid{top:32%;animation-delay:.045s!important}
+.wille-slice-bottom{top:66%;animation-delay:.09s!important}
+.wille-flashing .wille-slice{animation:wille-panel-sweep .42s cubic-bezier(.2,.72,.18,1) both}
+.wille-flash-layer>b{position:absolute;right:9px;bottom:8px;padding:5px 8px;border:1px solid rgba(97,220,255,.72);background:rgba(5,20,35,.8);color:#dffaff;font:700 9px ui-monospace,monospace;letter-spacing:.16em;opacity:0;transform:translateY(5px);text-shadow:0 0 10px rgba(97,220,255,.7)}
+.wille-flash-layer>b i{color:#56dcff;font-style:normal}
+.wille-flashing .wille-flash-layer>b{animation:wille-tag-stamp .42s .08s ease-out both}
+.wille-flashing{animation:wille-content-arrive .34s .07s ease-out both}
+
+/* PGR tactical surface motion. Major UI surfaces unfold from a horizontal
+   slit; their contents arrive separately so text and controls never stretch. */
+.map-only :is(.warning-panel,.quake-list,.eew-detail-overlay,.eew-test-controls,.sim-panel,.sim-controls,.warning-level-legend,.sound-dialog,.tsunami-replay-overlay>.sound-dialog){
+ transform-origin:center;
+ will-change:transform;
+ animation:pgr-surface-unfold 180ms cubic-bezier(.16,1,.3,1) both;
+}
+.map-only :is(.warning-panel,.quake-list,.eew-detail-overlay,.eew-test-controls,.sim-panel,.sim-controls,.warning-level-legend,.sound-dialog)>*{
+ will-change:transform,opacity;
+ animation:pgr-surface-content 140ms 60ms cubic-bezier(.16,1,.3,1) both;
+}
+.map-only .pgr-ui-entering{transform-origin:center;will-change:transform;animation:pgr-surface-unfold 180ms cubic-bezier(.16,1,.3,1) both!important}
+.map-only .pgr-ui-entering>*:not(.wille-flash-layer){will-change:transform,opacity;animation:pgr-surface-content 140ms 60ms cubic-bezier(.16,1,.3,1) both!important}
+.map-only :is(.sound-overlay,.eew-simulation){will-change:opacity;animation:pgr-backdrop-in 180ms ease-out both}
+@keyframes pgr-surface-unfold{0%{transform:scaleY(.02)}100%{transform:scaleY(1)}}
+@keyframes pgr-surface-content{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:scale(1)}}
+@keyframes pgr-backdrop-in{0%{opacity:0}100%{opacity:1}}
+.map-menu-popup{color:#f1f3f5!important;background:rgba(22,27,32,.98)!important;border:1px solid #4b555f!important;border-radius:6px!important;box-shadow:0 16px 48px #0009,inset 0 1px #ffffff12!important}
+.map-menu-heading{color:#aab3bd!important;font:700 9px Consolas,"Yu Gothic UI",sans-serif!important;letter-spacing:.1em!important}
+.map-menu-option{border-radius:3px!important;color:#e3e8ed!important;font:12px "Yu Gothic UI","Meiryo",sans-serif!important}
+.map-menu-option[data-highlighted]{background:#303941!important;color:#56dcff!important}
+.map-menu-option[data-checked]{color:#56dcff!important}
+.map-menu-size-control{margin:6px 0;padding:10px 10px 8px;border-top:1px solid #4b555f;border-bottom:1px solid #4b555f;color:#e7edf2;font:12px "Yu Gothic UI","Meiryo",sans-serif}
+.map-menu-size-control label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.map-menu-size-control output{color:#56dcff;font:700 11px Consolas,monospace;font-variant-numeric:tabular-nums}
+.map-menu-size-control input{display:block;width:100%;height:22px;margin:7px 0 2px;accent-color:#56dcff;cursor:pointer}
+.map-menu-size-control small{display:block;color:#aab3bd;font-size:10px}
+.map-only .warning-panel,.map-only .quake-list,.map-only .quake-details,.map-only .eew-detail-overlay,.map-only .eew-test-controls,.map-only .sim-panel,.map-only .sim-controls,.map-only .kmoni-reference-summary,.map-only .kmoni-reference-feed,.map-only .kmoni-reference-observed,.map-only .map-menu-trigger,.map-only .minimal-controls,.map-only .warning-level-legend,.map-only .kmoni-status,.map-only .map-label,.map-only .map-loading,.map-only .region-tooltip,.map-only .eew-map-label{zoom:var(--neq-ui-scale,1)}
+.map-menu-popup{zoom:var(--neq-ui-scale,1)}
+@keyframes wille-panel-sweep{0%{transform:translateX(-125%) skewX(-17deg);opacity:0}16%{opacity:1}78%{transform:translateX(30%) skewX(-17deg);opacity:.88}100%{transform:translateX(125%) skewX(-17deg);opacity:0}}
+@keyframes wille-tag-stamp{0%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes wille-content-arrive{0%{opacity:.3;transform:translateX(9px)}100%{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.wille-flashing .wille-slice,.wille-flashing .wille-flash-layer>b,.wille-flashing{animation:none!important}.wille-flash-layer{display:none!important}}
+
+/* Strong-motion dashboard arrangement. The geographic canvas and map layers stay untouched. */
+.monitor-dashboard{--hud-feed-width:clamp(250px,19vw,350px);--hud-warning-width:clamp(190px,14vw,270px)}
+.monitor-dashboard .weather-dashboard-panel{right:calc(var(--hud-feed-width) + 28px);top:16px;bottom:64px;width:var(--hud-warning-width);padding:15px 13px;border-radius:15px;font-size:12px;line-height:1.4}
+.monitor-dashboard .weather-dashboard-panel .prefecture-section{margin:0}
+.monitor-dashboard .weather-dashboard-panel .prefecture-row{gap:7px;padding:8px 2px;font-size:11px}
+.monitor-dashboard .weather-dashboard-panel .prefecture-row small{font-size:9px}
+.monitor-dashboard .weather-dashboard-panel .radar-control{grid-template-columns:1fr;padding:9px}
+.monitor-dashboard .weather-dashboard-panel .radar-control button{justify-self:start}
+.monitor-dashboard .weather-dashboard-panel .typhoon-stats{gap:4px}
+.monitor-dashboard .warning-level-legend{display:none}
+.monitor-dashboard .weather-dashboard-nav{left:16px;top:auto;bottom:16px;width:min(480px,calc(100vw - var(--hud-feed-width) - var(--hud-warning-width) - 90px));max-height:none;overflow:visible;padding:6px;border-radius:12px;z-index:8}
+.monitor-dashboard .weather-dashboard-nav .pgr-tab-content{display:none}
+.monitor-dashboard .weather-dashboard-nav .quake-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0}
+.monitor-dashboard .weather-dashboard-nav .quake-tabs button{min-width:0;padding:8px 3px;font-size:10px;line-height:1.2}
+.monitor-dashboard .kmoni-reference-summary,.monitor-dashboard .kmoni-reference-feed,.monitor-dashboard .kmoni-reference-local{color:#edf3f8;background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 44%,rgba(13,21,31,.08)),rgba(23,31,41,.78);border:1px solid rgba(199,222,237,.3);box-shadow:0 14px 42px #0005,inset 0 1px #ffffff24;backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%)}
+.monitor-dashboard .kmoni-reference-summary{position:absolute;z-index:7;left:18px;top:120px;width:270px;padding:10px;border-radius:12px}
+.monitor-dashboard .kmoni-reference-warning{padding:8px 10px;border-left:3px solid #7baea8;background:rgba(45,64,69,.55);color:#edf3f8;font-size:12px;font-weight:700}
+.monitor-dashboard .kmoni-reference-warning.has-warning{border-left-color:#e6ae5e;background:rgba(105,73,34,.52)}
+.monitor-dashboard .kmoni-reference-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}
+.monitor-dashboard .kmoni-reference-metrics>div{display:grid;gap:3px;padding:7px 9px;border:1px solid rgba(199,222,237,.2);border-radius:7px;background:rgba(12,18,24,.28)}
+.monitor-dashboard .kmoni-reference-metrics small,.monitor-dashboard .kmoni-reference-scale>strong{color:#bdcbd5;font-size:10px}
+.monitor-dashboard .kmoni-reference-metrics strong{color:#d9e6ec;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.monitor-dashboard .kmoni-reference-scale{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 9px;border:1px solid rgba(199,222,237,.18);border-radius:7px;background:rgba(12,18,24,.2)}
+.monitor-dashboard .kmoni-reference-scale-body{display:flex;align-items:stretch;gap:6px;height:104px}
+.monitor-dashboard .kmoni-reference-scale-bar{width:11px;border-radius:5px;background:linear-gradient(to bottom,#aa0000 0%,#ff4400 18%,#ff9000 32%,#ffff00 50%,#3ffa36 65%,#00d08b 74%,#007ecd 87%,#0000cd 100%)}
+.monitor-dashboard .kmoni-reference-scale-body>div:last-child{display:flex;flex-direction:column;justify-content:space-between;color:#c7d1d9;font-size:9px;line-height:1;font-variant-numeric:tabular-nums}
+.monitor-dashboard .kmoni-reference-feed{top:16px;right:18px;bottom:64px;width:var(--hud-feed-width);max-height:none;border-radius:15px}
+.monitor-dashboard .kmoni-reference-feed>header{background:rgba(37,49,60,.62);border-bottom:1px solid rgba(199,222,237,.2)}
+.monitor-dashboard .kmoni-reference-feed>header small{color:#9ddbd0}
+.monitor-dashboard .kmoni-reference-feed h2{color:#edf3f8}
+.monitor-dashboard .kmoni-reference-status{border-color:#668f91;color:#cde5e3;background:rgba(38,61,66,.48)}
+.monitor-dashboard .kmoni-reference-status.is-detected{border-color:#d9a853;color:#ffe1a4;background:rgba(105,73,34,.58)}
+.monitor-dashboard .kmoni-reference-alert{margin:8px;border:1px solid #d9a853;background:rgba(105,73,34,.58);color:#fff}
+.monitor-dashboard .kmoni-reference-alert span{color:#e9d4ae}
+.monitor-dashboard .kmoni-reference-quakes button{background:rgba(29,39,49,.35);border-bottom:1px solid rgba(199,222,237,.13);color:#edf3f8}
+.monitor-dashboard .kmoni-reference-quakes button:hover{background:rgba(72,95,105,.45)}
+.monitor-dashboard .kmoni-reference-quakes button small{color:#bac8d2}
+.monitor-dashboard .kmoni-reference-quakes button em{color:#d8e7ec}
+.monitor-dashboard .kmoni-reference-local{right:calc(var(--hud-feed-width) + var(--hud-warning-width) + 42px);bottom:16px;width:225px;padding:9px 11px;border-radius:10px}
+.monitor-dashboard .kmoni-reference-local small,.monitor-dashboard .kmoni-reference-local-values span{color:#b9cbd5}
+.monitor-dashboard .kmoni-reference-local>div:first-child strong,.monitor-dashboard .kmoni-reference-local-values span b{color:#edf3f8}
+.monitor-dashboard .kmoni-reference-local-values>strong{border-color:#75bcb5;background:rgba(34,57,63,.65);color:#edf3f8}
+.monitor-dashboard .minimal-controls{right:calc(var(--hud-feed-width) + 16px);bottom:16px}
+@media(max-width:1100px){.monitor-dashboard{--hud-feed-width:240px;--hud-warning-width:180px}.monitor-dashboard .kmoni-reference-summary{width:235px}.monitor-dashboard .weather-dashboard-nav{width:min(410px,calc(100vw - var(--hud-feed-width) - var(--hud-warning-width) - 80px))}.monitor-dashboard .weather-dashboard-nav .quake-tabs button{font-size:9px}.monitor-dashboard .kmoni-reference-local{width:200px}}
+@media(max-width:760px){.monitor-dashboard{--hud-feed-width:calc(50vw - 18px);--hud-warning-width:calc(50vw - 18px)}.monitor-dashboard .weather-dashboard-panel{right:calc(var(--hud-feed-width) + 20px);top:auto;bottom:68px;height:34vh;width:var(--hud-warning-width)}.monitor-dashboard .kmoni-reference-feed{top:auto;bottom:68px;height:34vh;width:var(--hud-feed-width)}.monitor-dashboard .kmoni-reference-summary{top:118px;left:12px;width:min(225px,44vw)}.monitor-dashboard .kmoni-reference-local{right:calc(var(--hud-feed-width) + var(--hud-warning-width) + 26px);bottom:14px;width:min(180px,29vw)}.monitor-dashboard .weather-dashboard-nav{left:10px;bottom:12px;width:calc(100vw - 20px)}.monitor-dashboard .weather-dashboard-nav .quake-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.monitor-dashboard .minimal-controls{right:10px;bottom:58px}}
+.monitor-dashboard .kmoni-reference-warning.is-shaking{display:grid;gap:3px;padding:7px 9px;border-left:0;border-top:3px solid #69c7a2;background:rgba(38,82,68,.66);color:#f3fff8}
+.monitor-dashboard .kmoni-reference-warning.is-shaking strong{font-size:12px}
+.monitor-dashboard .kmoni-reference-warning.is-shaking span{font-size:10px;font-weight:500;color:#d4ece0}
+.monitor-dashboard .kmoni-reference-warning.is-shaking.is-light{border-color:#62c887;background:rgba(37,100,61,.72)}
+.monitor-dashboard .kmoni-reference-observed{position:absolute;z-index:7;right:calc(var(--hud-feed-width) + var(--hud-warning-width) + 40px);top:42%;width:clamp(150px,10vw,210px);max-height:42vh;overflow:auto;padding:10px;border:1px solid rgba(121,192,168,.48);border-radius:10px;background:rgba(25,43,43,.72);color:#dfeee8;backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:0 10px 32px #0004}
+.monitor-dashboard .kmoni-reference-observed>strong{display:block;margin-bottom:6px;color:#a8daca;font-size:10px;letter-spacing:.04em}
+.monitor-dashboard .kmoni-reference-observed>div{display:grid;grid-template-columns:21px minmax(0,1fr);gap:7px;align-items:center;padding:3px 0;border-bottom:1px solid #ffffff16}
+.monitor-dashboard .kmoni-reference-observed>div span{border:1px solid #76c6a2;border-radius:3px;color:#c9f0d7;text-align:center;font-size:11px;font-weight:700}
+.monitor-dashboard .kmoni-reference-observed>div b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:500}
+@media(max-width:760px){.monitor-dashboard .kmoni-reference-observed{right:calc(var(--hud-feed-width) + var(--hud-warning-width) + 20px);top:auto;bottom:40vh;width:130px;max-height:18vh;padding:7px}}
