@@ -237,7 +237,7 @@ func (m *kmoniMonitor) poll(ctx context.Context, source string) error {
 		}
 		m.clock = t
 		// Probe closer to the live edge after a successful run of delayed frames.
-		if m.frameLag > 0 {
+		if m.frameLag > 0 && !m.synced.IsZero() {
 			m.frameLag -= time.Second
 		}
 		m.synced = time.Now()
@@ -264,6 +264,11 @@ func (m *kmoniMonitor) poll(ctx context.Context, source string) error {
 			return fmt.Errorf("%s delayed frame is outside the freshness window", label)
 		}
 		if !kmoniShouldPublish(now, previous, t) {
+			// A delayed frame can be older than the last published one. Recheck
+			// the server clock instead of extrapolating past the live edge.
+			if !latest.After(previous) || m.frameLag > 0 {
+				m.synced = time.Time{}
+			}
 			return nil
 		}
 		path := "/data/map_img/RealTimeImg/jma_s/" + t.Format("20060102") + "/" + t.Format("20060102150405") + ".jma_s.gif"
@@ -279,6 +284,8 @@ func (m *kmoniMonitor) poll(ctx context.Context, source string) error {
 		m.frameLag = min(60*time.Second, max(time.Second, m.frameLag*2))
 	}
 	if e != nil {
+		// Retain the learned delay and resync before the next attempt.
+		m.synced = time.Time{}
 		return e
 	}
 	points, e := sampleKmoni(b, m.stations)

@@ -160,7 +160,7 @@ func TestKmoniLive(t *testing.T) {
 		t.Skip("optional live connection test")
 	}
 	catalog, _ := os.ReadFile("../../config/kmoni-stations.json")
-	m := &kmoniMonitor{}
+	m := &kmoniMonitor{source: "kmoni"}
 	json.Unmarshal(catalog, &m.stations)
 	m.client = &http.Client{Timeout: 5 * time.Second}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)

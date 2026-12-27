@@ -137,7 +137,7 @@ export function KmoniStatus({state,ja}:{state:KmoniState;ja:boolean}){
 }
 
 export function KmoniClock({state,ja}:{state:KmoniState;ja:boolean}){
- const parsed=Date.parse(state.time);
+ const parsed=state.time?.startsWith('0001-')?NaN:Date.parse(state.time);
  const stamp=Number.isFinite(parsed)?new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(parsed)).replaceAll('-','/').replace(',',''):'----/--/-- --:--:--';
- return <div className="kmoni-clock" aria-label={ja?'Kmoni 時刻':'Kmoni time'}><small>{ja?'KMONI 時刻':'KMONI TIME'}</small><time dateTime={Number.isFinite(parsed)?new Date(parsed).toISOString():undefined}>{stamp}</time></div>;
+ return <div className="kmoni-clock" title={state.error||undefined} aria-label={ja?'Kmoni 時刻':'Kmoni time'}><small>{ja?'KMONI 時刻':'KMONI TIME'}</small><time dateTime={Number.isFinite(parsed)?new Date(parsed).toISOString():undefined}>{stamp}</time></div>;
 }
