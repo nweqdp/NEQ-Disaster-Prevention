@@ -1,0 +1,10 @@
+.speech-settings h3 {font-size:17px;margin:20px 0 12px;padding-bottom:6px;border-bottom:1px solid #57616b}
+.sound-dialog .speech-settings .speech-adjust {margin:12px 0;padding-left:16px}
+.sound-dialog .speech-settings .speech-adjust label,.sound-dialog .speech-choice label:has(input[type=number],select) {display:grid;gap:5px;margin:12px 0}
+.sound-dialog .speech-settings input[type=range] {width:100%;accent-color:#64d7ee}
+.sound-dialog .speech-settings :is(input[type=number],select) {width:100%;padding:6px;border:1px solid #59636c;background:#14191e;color:inherit;border-radius:4px}
+.sound-dialog .speech-choice {display:block;padding:12px;border:1px solid #57616b;border-radius:5px;margin:8px 0}
+.sound-dialog .speech-choice:has(input:checked) {border-color:#ff9292;background:#fb808017}
+.sound-dialog .speech-choice input[type=radio] {accent-color:#ff9292;margin-right:6px}
+.sound-dialog .speech-settings button {border-color:#e37777}
+.speech-settings p:empty {display:none}

@@ -80,7 +80,7 @@ export default function WarningPanel({data,error,selected,onSelect,onRepeat,repe
    {data&&<p className="fine-print">{data.prefectures.filter(p=>p.known).length} / 47 {t('prefectures covered by received reports. Gray regions have no active mapped warning.')}</p>}
   </section>
   {showRadar&&<section className="radar-control" aria-label={language==='ja'?'気象庁レーダー':'JMA radar'}><div><strong>{language==='ja'?'雨雲レーダー':'Rain radar'}</strong><small>{language==='ja'?'気象庁・降水ナウキャスト':'JMA high-resolution precipitation'}</small></div><button type="button" aria-pressed={radarEnabled} onClick={onToggleRadar}>{radarEnabled?(language==='ja'?'レーダーを隠す':'Hide radar'):(language==='ja'?'レーダーを表示':'Show radar')}</button>{radarEnabled&&<p role="status" aria-live="polite">{radarStatus.error?(language==='ja'?'レーダーを取得できません：':'Radar unavailable: ')+radarStatus.error:radarStatus.loading?(language==='ja'?'レーダーを読み込み中…':'Loading radar…'):(language==='ja'?'更新':'Updated')+' '+radarTime}</p>}<a href="https://www.jma.go.jp/bosai/nowc/" target="_blank" rel="noreferrer">{language==='ja'?'気象庁の雨雲レーダー ↗':'JMA radar ↗'}</a></section>}
-  <p className="fine-print">{focus.ttsEnabled?(language==='ja'?'読み上げ：棒読みちゃん':'Speech: Bouyomi-chan'):(language==='ja'?'読み上げ：無効':'Speech: disabled')}{focus.ttsError&&(language==='ja'?' — 接続できません。棒読みちゃんを起動し、TCP連携を有効にしてください。':' — Connection failed. Start Bouyomi-chan and enable TCP integration.')}</p>
+  <p className="fine-print">{focus.ttsEnabled?(focus.engine==='system'?(language==='ja'?'読み上げ：OS標準音声':'Speech: System voice'):language==='ja'?'読み上げ：棒読みちゃん':'Speech: Bouyomi-chan'):(language==='ja'?'読み上げ：無効':'Speech: disabled')}{focus.ttsError&&(language==='ja'?' — 接続できません。棒読みちゃんを起動し、TCP連携を有効にしてください。':' — Connection failed. Start Bouyomi-chan and enable TCP integration.')}</p>
   <section><h2>{t('Typhoon information')}</h2>{data?.typhoons.length?data.typhoons.map(ty=><article className="typhoon" key={ty.id}><button className="typhoon-panel-link" onClick={()=>focusTyphoon(ty.id).catch(()=>setPreviewError(language==='ja'?'台風の詳細を開けません。':'Could not open typhoon details.'))}>{typhoonName(ty,language)} ↗</button><p lang="ja">{ty.class} · {ty.location}</p><div className="typhoon-stats"><span>{ty.pressure?ty.pressure+' hPa':t('Pressure unavailable')}</span><span>{ty.wind?ty.wind+' m/s':t('Wind unavailable')}</span></div><p className="timestamp">{time(ty.time,language)}</p></article>):<p className="empty-state">{t('No recent typhoon report received.')}</p>}</section>
   {!!data?.unknown?.length&&<p className="service-error">{data.unknown.length} {t('unrecognized area or warning entries could not be mapped.')}</p>}
   <footer><a href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noreferrer">{t('Official JMA warnings ↗')}</a></footer>
@@ -99,11 +99,3 @@ export function WarningLevelLegend({data,language}:{data:WarningData|null;langua
   <p>{language==='ja'?'地図は警報対象の市町村を色分けします。警報レベルは避難情報を意味しません。':'The map colors municipalities named in warning reports. Warning levels are not evacuation instructions.'}</p>
  </aside>
 }
-
-
-
-
-
-
-
-

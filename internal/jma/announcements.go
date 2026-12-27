@@ -124,6 +124,19 @@ func SpeechPacket(text string) []byte {
 	return out
 }
 func Speak(ctx context.Context, address, text string) error {
+	return sendPacket(ctx, address, SpeechPacket(text))
+}
+
+func SpeakAdjusted(ctx context.Context, address, text string, rate, pitch, volume float64, voice int) error {
+	packet := SpeechPacket(text)
+	for index, value := range []float64{rate, pitch, volume} {
+		binary.LittleEndian.PutUint16(packet[2+index*2:], uint16(value*100+0.5))
+	}
+	binary.LittleEndian.PutUint16(packet[8:], uint16(voice))
+	return sendPacket(ctx, address, packet)
+}
+
+func sendPacket(ctx context.Context, address string, b []byte) error {
 	d := net.Dialer{Timeout: 2 * time.Second}
 	c, e := d.DialContext(ctx, "tcp", address)
 	if e != nil {
@@ -131,7 +144,6 @@ func Speak(ctx context.Context, address, text string) error {
 	}
 	defer c.Close()
 	c.SetWriteDeadline(time.Now().Add(2 * time.Second))
-	b := SpeechPacket(text)
 	for len(b) > 0 {
 		n, e := c.Write(b)
 		if e != nil {
@@ -242,6 +254,7 @@ func (a *Announcer) Enqueue(n Announcement) {
 	default:
 	}
 }
+
 // EEW revisions are time-critical and each report number has its own speech.
 // Keep every revision, ahead of routine updates, and end the current display
 // hold so the next report reaches Bouyomi-chan without a minute of delay.

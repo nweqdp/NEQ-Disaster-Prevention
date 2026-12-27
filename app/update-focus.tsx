@@ -3,15 +3,16 @@ import type {Map as GLMap} from 'maplibre-gl';
 import type {Typhoon} from './typhoon-map';
 import type {Earthquake} from './earthquake';
 
+import {speakSystem} from './speech-settings';
 export type UpdateNotice={id:string;iso:string;kind?:string;earthquake?:Earthquake;typhoon?:Typhoon;name:string;time:string;explanation:string;warnings:string[];areas?:string[];severity:number;speech:string;expires:string;bounds:[number,number,number,number]};
-type UpdateState={active:UpdateNotice|null;pending:number;ttsEnabled:boolean;ttsError:string};
+type UpdateState={engine?:string;active:UpdateNotice|null;pending:number;ttsEnabled:boolean;ttsError:string};
 export function useUpdateFocus(map:RefObject<GLMap|null>,ready:boolean,onSelect:(iso:string)=>void,hideWeather=false,suspended=false,suspendWeather=false,hideEarthquakes=false){
  const [state,setState]=useState<UpdateState>({active:null,pending:0,ttsEnabled:false,ttsError:''});
  const [error,setError]=useState('');const [remaining,setRemaining]=useState(0);
  const dismissed=useRef('');const [dismissedID,setDismissedID]=useState('');
  const focused=useRef(false);const latest=useRef(state);latest.current=state;
  const returnHome=()=>{map.current?.fitBounds([[122,24],[147,47]],{padding:{left:30,top:65,bottom:window.innerWidth<700?window.innerHeight*.46:35,right:window.innerWidth<700?30:390},duration:500});onSelect('')};
- useEffect(()=>{let stopped=false;let timer:ReturnType<typeof setTimeout>;const abort=new AbortController();const poll=async()=>{try{const r=await fetch('/api/updates',{signal:abort.signal});if(!r.ok)throw Error('Update service unavailable');const next=await r.json();if(!('active' in next))throw Error('Invalid update response');if(!stopped){setState(next);setError('')}}catch{if(!stopped)setError('Update service unavailable')}finally{if(!stopped)timer=setTimeout(poll,1000)}};poll();return()=>{stopped=true;abort.abort();clearTimeout(timer)}},[]);
+ useEffect(()=>{let stopped=false;let timer:ReturnType<typeof setTimeout>;const abort=new AbortController();const poll=async()=>{try{const r=await fetch('/api/updates',{signal:abort.signal});if(!r.ok)throw Error('Update service unavailable');const next=await r.json();if(!('active' in next))throw Error('Invalid update response');if(!stopped){setState(next);setError('');for(const item of next.speech??[])speakSystem(item)}}catch{if(!stopped)setError('Update service unavailable')}finally{if(!stopped)timer=setTimeout(poll,1000)}};poll();return()=>{stopped=true;abort.abort();clearTimeout(timer)}},[]);
  const available=suspended||state.active?.id===dismissedID?null:state.active;
  const earthquakeNotice=available?.earthquake?available:null;
  const active=hideEarthquakes&&earthquakeNotice?null:((hideWeather||suspendWeather)&&available&&!available.earthquake&&!available.typhoon)?null:available;
@@ -41,6 +42,5 @@ export function useUpdateFocus(map:RefObject<GLMap|null>,ready:boolean,onSelect:
  useEffect(()=>{if(suspended||suspendWeather){focused.current=false;return}if(!active&&focused.current){focused.current=false;setRemaining(0);returnHome()}},[active?.id,dismissedID,suspended,suspendWeather]);
  const cancel=()=>{if(state.active){dismissed.current=state.active.id;setDismissedID(state.active.id)}focused.current=false;setRemaining(0);returnHome()};
  useEffect(()=>()=>{focused.current=false},[]);
- return {active,earthquakeNotice,remaining,pending:state.pending,ttsEnabled:state.ttsEnabled,ttsError:state.ttsError,error,cancel};
+ return {active,earthquakeNotice,remaining,pending:state.pending,engine:state.engine,ttsEnabled:state.ttsEnabled,ttsError:state.ttsError,error,cancel};
 }
-

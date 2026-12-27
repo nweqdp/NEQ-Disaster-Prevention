@@ -1,6 +1,6 @@
 # NEQ-Disaster Prevention
 
-**v3.0Beta1.0**
+**v3.0Beta2.0 Build 1**
 
 An experimental Windows app for viewing disaster information in Japan on one map. It combines JMA weather warnings, earthquake and tsunami information, earthquake early warnings (EEW), and NIED Kmoni station readings. The interface supports Japanese and English.
 

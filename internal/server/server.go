@@ -77,6 +77,8 @@ func Run(parent context.Context, args []string, ready func(http.Handler)) error 
 		return fmt.Errorf("sound settings: %w", err)
 	}
 	announcer := jma.NewAnnouncer(*bouyomi)
+	speech := newSpeech(filepath.Join(filepath.Dir(*cache), "speech.json"), *bouyomi)
+	announcer.Send = speech.send
 	announcer.BeforeSpeak = func(ctx context.Context, n jma.Announcement) error {
 		if n.Kind == "eew-speech" || n.Kind == "long-period" {
 			return nil
@@ -279,6 +281,7 @@ func Run(parent context.Context, args []string, ready func(http.Handler)) error 
 	}
 	mux.HandleFunc("/api/municipal-boundaries", municipalBoundaries(filepath.Join(filepath.Dir(*cache), "municipal-boundaries"), filepath.Join(*web, "data", "municipal")))
 	mux.Handle("/api/sounds", soundManager)
+	mux.Handle("/api/speech", speech)
 	mux.HandleFunc("/api/tsunami-notify", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			http.Error(w, "method not allowed", 405)
@@ -339,7 +342,11 @@ func Run(parent context.Context, args []string, ready func(http.Handler)) error 
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("Cache-Control", "no-store")
-		json.NewEncoder(w).Encode(announcer.State())
+		json.NewEncoder(w).Encode(struct {
+			jma.AnnouncementState
+			Engine string       `json:"engine"`
+			Speech []speechItem `json:"speech"`
+		}{announcer.State(), speech.engine(), speech.drain()})
 	})
 	mux.HandleFunc("/api/repeat-weather-warning", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
@@ -372,7 +379,7 @@ func Run(parent context.Context, args []string, ready func(http.Handler)) error 
 			audioError = "Could not play the weather warning sound."
 		}
 		if *bouyomi != "" {
-			if err := jma.Speak(r.Context(), *bouyomi, notice.Speech); err != nil && audioError == "" {
+			if err := speech.send(r.Context(), *bouyomi, notice.Speech); err != nil && audioError == "" {
 				audioError = "Bouyomi-chan is unavailable."
 			}
 		}
