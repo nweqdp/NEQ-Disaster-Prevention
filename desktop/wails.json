@@ -1,11 +1,15 @@
 {
   "$schema": "https://wails.io/schemas/config.v2.json",
   "name": "NEQ-Disaster Prevention",
-  "outputfilename": "NEQ-Disaster Prevention v2.0Beta1.0 Build 20",
+  "outputfilename": "NEQ-Disaster Prevention v3.0Beta1.0",
   "frontend:install": "",
   "frontend:build": "",
   "author": {
     "name": "NEQ-Disaster Prevention"
+  },
+  "info": {
+    "productName": "NEQ-Disaster Prevention v3.0Beta1.0",
+    "productVersion": "3.0.1.0"
   },
   "frontend:dir": ".."
 }

@@ -42,7 +42,7 @@ func run() error {
 	} else {
 		log.SetOutput(io.Discard)
 	}
-	frontendRoot := filepath.Join(data, "Build20Frontend")
+	frontendRoot := filepath.Join(data, "V3Beta1Frontend")
 	webDir := filepath.Join(frontendRoot, "web-dist")
 	readyFile := filepath.Join(frontendRoot, ".ready")
 	marker, markerErr := os.ReadFile(readyFile)
@@ -72,7 +72,7 @@ func run() error {
 	}
 	// Wails serves the existing UI and API inside the app; no listening TCP port.
 	return wails.Run(&options.App{
-		Title: "NEQ-Disaster Prevention v2.0Beta1.0 Build 20", Width: 1440, Height: 900, MinWidth: 900, MinHeight: 600,
+		Title: "NEQ-Disaster Prevention v3.0Beta1.0", Width: 1440, Height: 900, MinWidth: 900, MinHeight: 600,
 		BackgroundColour: &options.RGBA{R: 18, G: 22, B: 29, A: 255},
 		AssetServer:      &assetserver.Options{Handler: handler},
 		OnShutdown:       func(context.Context) { cancel(); <-failures },
